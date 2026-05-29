@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chef's Table Gulshan 2 - Stall Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Manrope:wght@400;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .stall-card:hover .stall-overlay {
+            opacity: 1;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #1a1c19;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e9c349;
+            border-radius: 10px;
+        }
+        .filter-chip.active {
+            background-color: #e9c349;
+            color: #342800;
+            border-color: #e9c349;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#e3e3de",
+                        "surface-container-highest": "#333532",
+                        "secondary-fixed-dim": "#e9c349",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "inverse-on-surface": "#2f312e",
+                        "surface-container-high": "#292a27",
+                        "inverse-primary": "#5f5e5e",
+                        "tertiary-fixed-dim": "#a2d1b9",
+                        "surface-dim": "#121411",
+                        "on-tertiary-fixed": "#002115",
+                        "secondary-container": "#af8d11",
+                        "secondary-fixed": "#ffe088",
+                        "outline": "#8e9192",
+                        "on-tertiary-container": "#5f8c77",
+                        "on-secondary-fixed": "#241a00",
+                        "on-tertiary-fixed-variant": "#224f3c",
+                        "surface-tint": "#c8c6c5",
+                        "on-surface-variant": "#c4c7c7",
+                        "tertiary-container": "#001f13",
+                        "surface-container-lowest": "#0d0f0c",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#848282",
+                        "primary": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#1a1a1a",
+                        "surface-container-low": "#1a1c19",
+                        "secondary": "#e9c349",
+                        "surface": "#121411",
+                        "tertiary": "#a2d1b9",
+                        "surface-container": "#1e201d",
+                        "surface-variant": "#333532",
+                        "on-surface": "#e3e3de",
+                        "tertiary-fixed": "#bdedd4",
+                        "inverse-surface": "#e3e3de",
+                        "error-container": "#93000a",
+                        "outline-variant": "#444748",
+                        "on-primary-fixed": "#1c1b1b",
+                        "on-primary": "#313030",
+                        "on-tertiary": "#073827",
+                        "primary-fixed": "#e5e2e1",
+                        "on-secondary-container": "#342800",
+                        "surface-bright": "#383a36",
+                        "on-primary-fixed-variant": "#474746",
+                        "on-secondary": "#3c2f00",
+                        "on-secondary-fixed-variant": "#574500",
+                        "background": "#121411"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Manrope"],
+                        "price-tag": ["Work Sans"],
+                        "body-sm": ["Manrope"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "title-md": ["Manrope"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "price-tag": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-lg selection:bg-secondary selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<header class="bg-background dark:bg-background border-b border-surface-container-highest dark:border-outline-variant shadow-md docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit max-w-container-max mx-auto h-20">
+<div class="font-display-lg text-display-lg font-bold text-on-surface dark:text-on-background">CT</div>
+<button id="hamburger-btn" class="md:hidden text-on-surface" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-10">
+<nav class="relative flex items-center gap-10 nav-links">
+<a class="text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="menu.html">Menu</a>
+<a class="text-secondary font-bold" href="stalls.html">Stalls</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="gallery.html">Gallery</a>
+<div id="nav-indicator" class="absolute bottom-0 h-0.5 bg-secondary rounded-full transition-all duration-300 ease-out"></div>
+</nav>
+<div class="relative group hidden lg:block">
+<input class="bg-surface-container-low border border-outline-variant text-on-surface rounded-full px-6 py-2 w-64 focus:outline-none focus:border-secondary transition-all" placeholder="Search stalls..." type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-2.5 text-outline">search</span>
+</div>
+<button class="bg-secondary text-on-secondary-container px-6 py-3 font-title-md text-title-md rounded-lg active:scale-95 transition-all duration-150 ease-in-out">
+                Order Now
+            </button>
+</div>
+</div>
+</header>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+<div class="fixed inset-0 bg-black/50" onclick="toggleMobileMenu()"></div>
+<div class="fixed right-0 top-0 h-full w-72 bg-surface-container shadow-2xl p-8">
+<button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+<nav class="flex flex-col gap-6 mt-16">
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="index.html">Home</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="menu.html">Menu</a>
+<a class="font-title-md text-title-md text-secondary font-bold border-b-2 border-secondary pb-1" href="stalls.html">Stalls</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="gallery.html">Gallery</a>
+<button class="bg-secondary text-on-secondary-container px-6 py-3 rounded-lg font-title-md mt-6 w-full">Order Now</button>
+</nav>
+</div>
+</div>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12">
+<!-- Directory Header -->
+<div class="mb-12">
+<h1 class="font-display-lg text-display-lg mb-4 text-on-background">Stall Directory</h1>
+<p class="font-body-lg text-on-surface-variant max-w-2xl">Discover a world of flavors curated under one roof. From authentic Asian wok-dishes to artisanal coffee and plant-based delights, explore our diverse culinary selection.</p>
+</div>
+<!-- Filter System -->
+<section class="mb-12 flex flex-wrap gap-3 items-center" id="filter-bar">
+<span class="font-label-caps text-label-caps text-outline uppercase mr-2">Cuisine Type:</span>
+<button class="filter-chip active px-6 py-2 rounded-full font-title-md text-sm border border-secondary transition-all" data-filter="all">All Stalls</button>
+<button class="filter-chip bg-surface-container-high text-on-surface px-6 py-2 rounded-full font-title-md text-sm border border-outline-variant hover:border-secondary transition-all" data-filter="Asian">Asian</button>
+<button class="filter-chip bg-surface-container-high text-on-surface px-6 py-2 rounded-full font-title-md text-sm border border-outline-variant hover:border-secondary transition-all" data-filter="Coffee">Coffee &amp; Desserts</button>
+<button class="filter-chip bg-surface-container-high text-on-surface px-6 py-2 rounded-full font-title-md text-sm border border-outline-variant hover:border-secondary transition-all" data-filter="Vegetarian">Vegetarian</button>
+<button class="filter-chip bg-surface-container-high text-on-surface px-6 py-2 rounded-full font-title-md text-sm border border-outline-variant hover:border-secondary transition-all" data-filter="Western">Western</button>
+<button class="filter-chip bg-surface-container-high text-on-surface px-6 py-2 rounded-full font-title-md text-sm border border-outline-variant hover:border-secondary transition-all" data-filter="Local">Local Bangladeshi</button>
+</section>
+<!-- Bento Grid Stall Display -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter" id="stall-grid">
+<!-- Wok Way - Asian (Featured Large) -->
+<div class="stall-card md:col-span-8 bg-surface-container rounded-xl overflow-hidden border border-surface-container-highest group relative cursor-pointer" data-category="Asian">
+<div class="h-80 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqHJHHyuBmGRf4vAgAO38Ab2SgWgb6ieCjcKWHfGZgp2_NArxPuZmQVjXBxuwVNC1gkV6JiXp-2be0c7EYMfF4XfeUJz-bpThi9pojBefmLijHi836vC6l3XcMBe7APLByo2BCJAt2vu3Ck-cm6J6E7B79HNuDvQZreV3mCc6SfSrgf9rBRBhQvl4qeQOsekBGjbDdlnLPIKKr2-UlZK2PPUY4uQZFC2odgfPUun-J8W3ZQ0GHjCTjh6oJnTZgrBZIqntmzXHGGdEk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-6 left-6 bg-secondary text-on-secondary-container px-4 py-1 rounded-full font-label-caps text-label-caps">FEATURED</div>
+</div>
+<div class="p-8 flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-headline-lg text-on-surface mb-2">Wok Way</h2>
+<div class="flex items-center gap-4 text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">restaurant</span> Pan-Asian Fusion</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">layers</span> Floor 2</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary">schedule</span> 15-20 min</span>
+</div>
+</div>
+<button class="bg-surface-container-highest p-4 rounded-full hover:bg-secondary hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Tabaq - Coffee -->
+<div class="stall-card md:col-span-4 bg-surface-container rounded-xl overflow-hidden border border-surface-container-highest group relative cursor-pointer" data-category="Coffee">
+<div class="h-80 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Oj1NZ4GNLL6uyXB6Pvnez3EecwnDUAPFWabcOsxZBJFxIWfnSa4oo1XmhA5feLYN7ZXZNihpU2FX9sPLeTQ7wc3WVoqpelfVvaZ27OT8Qdvo8FK6FirZ6_8JI8UtznkM3xtIadHEX2P-6-xRiYxGYZDkIs2CWS66MjzqWlEqLH1Y92-lVjlBODtQo0zU6zskSCWT6XokmM_6_YdL177tmCQxSCKOJyJZl5RimjfwRVdcRhEqF7A9LNZIlP_uxkHw4Hdo-NsrnMmC"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+</div>
+<div class="p-8">
+<h2 class="font-display-lg text-title-md text-on-surface mb-2">Tabaq</h2>
+<div class="text-on-surface-variant font-body-sm mb-4">Artisanal Coffee &amp; Pastries</div>
+<div class="flex justify-between items-center">
+<span class="bg-surface-container-highest px-3 py-1 rounded font-label-caps text-xs">FLOOR 2</span>
+<span class="text-secondary font-price-tag">$</span>
+</div>
+</div>
+</div>
+<!-- Greens & Seeds - Vegetarian -->
+<div class="stall-card md:col-span-4 bg-surface-container rounded-xl overflow-hidden border border-surface-container-highest group relative cursor-pointer" data-category="Vegetarian">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvpmsCrgQnQy8VHjgswPbGSMvue3hEL7nxwHUjIdjWSNRHFxuyKlyh_4Mq66cxBAi4VPH1AHwp-YV3i6h_yqtCeOEQxuSupevgSJ69TiNJoHI439Fb_jmUxvEHKghbDh1gJb6HS2CXnZEwE_TIzpypj4im5T4tnY5-YEMW5198cKmFecEFtiNxcNsuMl3ierqVPyeaY3vV-TfA3leI-Fl4gV_cVaxXqgRyb7HifrrEcWIQ5KXXZg4jiBg0jVYZ9DETFpmCsBpKgjtd"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+<div class="absolute top-4 right-4 bg-tertiary-container text-tertiary p-2 rounded-full border border-tertiary/30">
+<span class="material-symbols-outlined text-lg">eco</span>
+</div>
+</div>
+<div class="p-6">
+<h2 class="font-display-lg text-title-md text-on-surface mb-1">Greens &amp; Seeds</h2>
+<p class="text-on-surface-variant font-body-sm">Wholesome Plant-Based Bowls</p>
+<div class="mt-4 flex items-center justify-between">
+<span class="bg-surface-container-highest px-3 py-1 rounded font-label-caps text-xs">FLOOR 2 - PLAY ZONE</span>
+</div>
+</div>
+</div>
+<!-- Utshob - Asian -->
+<div class="stall-card md:col-span-4 bg-surface-container rounded-xl overflow-hidden border border-surface-container-highest group relative cursor-pointer" data-category="Asian">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsoPMsSuDnHClTnLK4MnbxD20PRJULlMBnr-zeMnTXeSXTW_Jy6Gqdw4JLZzXIDElGAnba6BUxrZg6n9GEC4J92wNXYsZsSfaBooO3Yj_oXZn58zW0YhpHuO7WLnXnEbTOuU2hAlm7KuX69qkQ4mMbpnXtu9qgIMSLHNcURib6dJHQjsFRuYxvjbduIQ5Om72ug9ToQ-iFruvCMe2IkHiqKJTM2da97VbN66coC7bI3GP7yxNqTDBhiVURODXmXrB58_QRE8SqLtvo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<h2 class="font-display-lg text-title-md text-on-surface mb-1">Utshob</h2>
+<p class="text-on-surface-variant font-body-sm">Traditional Flavors with a Twist</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded font-label-caps text-xs">FLOOR 1</span>
+</div>
+</div>
+</div>
+<!-- Comptoirs Richard - Coffee -->
+<div class="stall-card md:col-span-4 bg-surface-container rounded-xl overflow-hidden border border-surface-container-highest group relative cursor-pointer" data-category="Coffee">
+<div class="h-64 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxQFlae_XLF_22PT5yz4SYbwSgDAD-GX3tLYUrpezx6laTwxQORQi3Cb28FrS12Td1V91MPp8iD6-YAQmsnMWG7fFfqSJTydVhmm3MR-usdOpZ-xnm4xEKT2wTTPWsCRuhdUUtosGve_44dwnh27qu3SsuHgsve4yE4Ohbqcn3ICciky1DCzvSX2KuuBbQxFgMkaXi15s9wzgxM2N6d53GspBqxrdeABrxr5eMpt0UAg7cucSZeDP7Itm6UA-QPZiT6KyETFZPJ9Pl"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+</div>
+<div class="p-6">
+<h2 class="font-display-lg text-title-md text-on-surface mb-1">Comptoirs Richard</h2>
+<p class="text-on-surface-variant font-body-sm">Premium French Tea &amp; Coffee</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="bg-surface-container-highest px-3 py-1 rounded font-label-caps text-xs">FLOOR 2</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-surface-container-highest mt-24">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-headline-lg text-headline-lg text-on-surface mb-4">Chef's Table</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Experience the finest culinary collection in the heart of Gulshan 2.</p>
+<div class="flex space-x-4">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-secondary mb-6">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">About Us</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Contact</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Location</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Opening Hours</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-secondary mb-6">Our Floors</h4>
+<ul class="space-y-4">
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Floor 1: Main Court</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Floor 2: Premium &amp; Kids</a></li>
+<li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-opacity" href="#">Floor 3: Rooftop Terrace</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-secondary mb-6">Newsletter</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Get updates on new stalls and events.</p>
+<div class="flex">
+<input class="bg-surface-container text-on-surface border-none rounded-l-lg focus:ring-1 focus:ring-secondary w-full" placeholder="Your email" type="email"/>
+<button class="bg-secondary text-on-secondary-container px-4 rounded-r-lg hover:bg-secondary-fixed transition-colors">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-6 border-t border-surface-container-highest text-center md:text-left">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Chef's Table Gulshan 2. All rights reserved.</p>
+</div>
+</footer>
+<script>
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            // Update button UI
+            document.querySelectorAll('.filter-chip').forEach(c => {
+                c.classList.remove('active', 'bg-secondary', 'text-on-secondary-container');
+                c.classList.add('bg-surface-container-high', 'text-on-surface');
+            });
+            chip.classList.add('active');
+            chip.classList.remove('bg-surface-container-high', 'text-on-surface');
+
+            // Filter cards
+            const filterValue = chip.getAttribute('data-filter');
+            const cards = document.querySelectorAll('.stall-card');
+
+            cards.forEach(card => {
+                if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-in', 'fade-in', 'duration-500');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Search Interaction
+    const searchInput = document.querySelector('input[placeholder="Search stalls..."]');
+    searchInput.addEventListener('input', (e) => {
+        const term = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('.stall-card');
+        
+        cards.forEach(card => {
+            const title = card.querySelector('h2').innerText.toLowerCase();
+            const desc = card.querySelector('p')?.innerText.toLowerCase() || "";
+            if (title.includes(term) || desc.includes(term)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    const navLinks = document.querySelector('.nav-links');
+    if (navLinks) {
+      const indicator = navLinks.querySelector('#nav-indicator');
+      const links = navLinks.querySelectorAll('a');
+      const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+      let activeLink = null;
+      links.forEach(link => {
+        if (link.getAttribute('href') === currentPage) activeLink = link;
+      });
+      function positionUnder(link) {
+        if (!link) return;
+        const lr = link.getBoundingClientRect(), cr = navLinks.getBoundingClientRect();
+        indicator.style.width = lr.width + 'px';
+        indicator.style.left = (lr.left - cr.left) + 'px';
+      }
+      if (activeLink) requestAnimationFrame(() => positionUnder(activeLink));
+      links.forEach(link => {
+        link.addEventListener('click', e => {
+          if (link === activeLink) return;
+          e.preventDefault();
+          positionUnder(link);
+          setTimeout(() => window.location.href = link.getAttribute('href'), 300);
+        });
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+</script>
+</body></html>

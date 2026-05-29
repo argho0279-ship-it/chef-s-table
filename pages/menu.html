@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | Chef's Table Gulshan 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Manrope:wght@400;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#121411",
+                        "on-tertiary-fixed-variant": "#224f3c",
+                        "tertiary": "#a2d1b9",
+                        "on-background": "#e3e3de",
+                        "primary-container": "#1a1a1a",
+                        "on-tertiary": "#073827",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-bright": "#383a36",
+                        "on-primary-fixed": "#1c1b1b",
+                        "inverse-primary": "#5f5e5e",
+                        "secondary-fixed-dim": "#e9c349",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed": "#002115",
+                        "surface-tint": "#c8c6c5",
+                        "primary": "#c8c6c5",
+                        "tertiary-fixed": "#bdedd4",
+                        "surface-container-low": "#1a1c19",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#292a27",
+                        "on-primary-fixed-variant": "#474746",
+                        "surface-container-highest": "#333532",
+                        "secondary": "#e9c349",
+                        "on-tertiary-container": "#5f8c77",
+                        "on-surface": "#e3e3de",
+                        "outline-variant": "#444748",
+                        "inverse-surface": "#e3e3de",
+                        "surface-dim": "#121411",
+                        "surface-container": "#1e201d",
+                        "outline": "#8e9192",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-secondary": "#3c2f00",
+                        "tertiary-fixed-dim": "#a2d1b9",
+                        "surface": "#121411",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-container": "#af8d11",
+                        "on-secondary-container": "#342800",
+                        "on-primary-container": "#848282",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "tertiary-container": "#001f13",
+                        "on-primary": "#313030",
+                        "inverse-on-surface": "#2f312e",
+                        "surface-variant": "#333532",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-container-lowest": "#0d0f0c",
+                        "secondary-fixed": "#ffe088"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "label-caps": ["Work Sans"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "body-sm": ["Manrope"],
+                        "price-tag": ["Work Sans"],
+                        "title-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "price-tag": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav { font-variation-settings: 'FILL' 1; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        html { scroll-behavior: smooth; }
+        .category-sidebar-link:hover .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg selection:bg-secondary selection:text-surface">
+<!-- Header / Navigation -->
+<header class="bg-background border-b border-outline-variant sticky top-0 z-50">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-20">
+<div class="font-display-lg text-4xl font-bold text-on-background tracking-tighter">CT</div>
+<div class="hidden md:flex items-center gap-10">
+<div class="relative flex items-center gap-10 nav-links">
+<a class="text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="text-secondary font-bold" href="menu.html">Menu</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="stalls.html">Stalls</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="gallery.html">Gallery</a>
+<div id="nav-indicator" class="absolute bottom-0 h-0.5 bg-secondary rounded-full transition-all duration-300 ease-out"></div>
+</div>
+<button class="bg-secondary text-on-secondary-fixed px-6 py-2 rounded-lg font-title-md hover:brightness-110 active:scale-95 transition-all">
+                    Order Now
+                </button>
+</div>
+<button id="hamburger-btn" class="md:hidden text-on-surface" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+<div class="fixed inset-0 bg-black/50" onclick="toggleMobileMenu()"></div>
+<div class="fixed right-0 top-0 h-full w-72 bg-surface-container shadow-2xl p-8">
+<button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+<nav class="flex flex-col gap-6 mt-16">
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="index.html">Home</a>
+<a class="font-title-md text-title-md text-secondary font-bold border-b-2 border-secondary pb-1" href="menu.html">Menu</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="stalls.html">Stalls</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="gallery.html">Gallery</a>
+<button class="bg-secondary text-on-secondary-container px-6 py-3 rounded-lg font-title-md mt-6 w-full">Order Now</button>
+</nav>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row gap-gutter">
+<!-- Sticky Sidebar -->
+<aside class="hidden md:block w-72 shrink-0">
+<div class="sticky top-32 space-y-8">
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant">
+<h3 class="font-label-caps text-secondary mb-6 tracking-widest uppercase">Categories</h3>
+<nav class="flex flex-col gap-4">
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#featured">
+<span class="material-symbols-outlined text-xl">star</span>
+<span class="font-body-lg">Featured Platters</span>
+</a>
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#starters">
+<span class="material-symbols-outlined text-xl">tapas</span>
+<span class="font-body-lg">Starters</span>
+</a>
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#soups">
+<span class="material-symbols-outlined text-xl">soup_kitchen</span>
+<span class="font-body-lg">Soups</span>
+</a>
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#noodles">
+<span class="material-symbols-outlined text-xl">ramen_dining</span>
+<span class="font-body-lg">Rice &amp; Noodles</span>
+</a>
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#fusion">
+<span class="material-symbols-outlined text-xl">restaurant_menu</span>
+<span class="font-body-lg">Fusion Ramen</span>
+</a>
+<a class="category-sidebar-link flex items-center gap-3 text-on-surface-variant hover:text-secondary transition-colors" href="#beverages">
+<span class="material-symbols-outlined text-xl">local_bar</span>
+<span class="font-body-lg">Beverages</span>
+</a>
+</nav>
+</div>
+<div class="bg-tertiary-container/30 rounded-xl p-6 border border-tertiary/20">
+<div class="flex items-center gap-2 text-tertiary mb-2">
+<span class="material-symbols-outlined">child_care</span>
+<span class="font-label-caps">Kid Friendly</span>
+</div>
+<p class="text-on-tertiary-container text-body-sm">Look for the blue icon for kid-approved portions and mild spices.</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<div class="flex-1 space-y-20">
+<!-- Signature Platters -->
+<section id="featured">
+<div class="flex items-end justify-between mb-8">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Signature Platters</h2>
+<span class="text-on-surface-variant font-label-caps italic">Chef's Recommendations</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Mega Dumpling Platter -->
+<article class="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant hover:border-secondary/50 transition-all group">
+<div class="h-64 overflow-hidden relative">
+<img alt="Mega Dumpling Platter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://thumbs.dreamstime.com/b/modern-gyoza-presentation-vibrant-dumplings-stylish-platter-offering-twist-to-classic-dish-chic-restaurant-ambiance-318892114.jpg?w=992"/>
+<div class="absolute top-4 right-4 flex flex-col items-end">
+<div class="bg-secondary text-on-secondary-fixed px-3 py-1 font-price-tag shadow-xl rounded-sm">৳ 2200</div>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<h3 class="font-headline-lg text-2xl text-secondary">Mega Dumpling Platter</h3>
+<p class="text-on-surface-variant text-body-lg">A grand assortment of 24 signature dumplings including Prawn Har Gow, Chicken Sui Mai, and Spicy Vegetable Wontons.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase font-bold tracking-wider bg-surface-container-highest px-3 py-1 rounded text-on-surface">Best Seller</span>
+<span class="text-[10px] uppercase font-bold tracking-wider bg-surface-container-highest px-3 py-1 rounded text-on-surface">Great for Sharing</span>
+</div>
+</div>
+</article>
+<!-- Grill Platter -->
+<article class="bg-surface-container-high rounded-xl overflow-hidden border border-outline-variant hover:border-secondary/50 transition-all group">
+<div class="h-64 overflow-hidden relative">
+<img alt="Grill Platter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://thumbs.dreamstime.com/b/gourmet-mixed-grill-platter-fireplace-background-delectable-mixed-grill-platter-presented-rustic-wooden-board-408098190.jpg?w=992"/>
+<div class="absolute top-4 right-4 flex flex-col items-end">
+<div class="bg-secondary text-on-secondary-fixed px-3 py-1 font-price-tag shadow-xl rounded-sm">৳ 1850</div>
+</div>
+</div>
+<div class="p-6 space-y-4">
+<h3 class="font-headline-lg text-2xl text-secondary">Grill Platter</h3>
+<p class="text-on-surface-variant text-body-lg">Flame-grilled premium cuts served with charred vegetables and our house-made smoky tamarind glaze.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase font-bold tracking-wider bg-surface-container-highest px-3 py-1 rounded text-on-surface">Smoky Flavor</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Appetizers & Starters -->
+<section id="starters">
+<div class="border-l-4 border-secondary pl-6 mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Appetizers &amp; Starters</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Starter 1 -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant hover:bg-surface-container-high transition-colors group relative">
+<div class="aspect-square rounded-lg overflow-hidden mb-4 relative">
+<img alt="Spring Rolls" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbHtKuR43jq7P1N1hIC5DfB7BSkYld-nmDgpQJjAE5gB0CntR61cpK6vGodeSOrARbSS0MR0m7cQM4cUPZoHSy1I99A8RfXorzWYHKltMBtmsleX_SvTCYagWiJFyCgWAJ_3-Sq0HCFybYn0h3INWl2RQwLGMputXGNO4oTy_usXuFh6SyaoCozGTVUApgb7on97_os4u8Y6OZiedxhbwPsN3JYzzb-UkO9bS7Zad2iSOZGvNPtDgIjt_6GREdQU6x-Ks-8kPs-w5Y"/>
+<button class="absolute top-2 right-2 text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-lg">favorite</span>
+</button>
+</div>
+<h4 class="font-title-md text-on-surface mb-1">Crispy Spring Rolls</h4>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="text-body-sm">4 pieces</span>
+<span class="font-price-tag text-secondary">৳ 320</span>
+</div>
+</div>
+<!-- Starter 2 -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant hover:bg-surface-container-high transition-colors group relative">
+<div class="aspect-square rounded-lg overflow-hidden mb-4 relative">
+<img alt="Grilled Satay" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvsHyHBmq4i1DusC287vamkWjB_o8rZsCBja5QanqLeGgxATCJsRBzgWzkoL5xwudBWBbZHSJ_EJ5Ssv-APalLvBH9YoUZXxwmLNRrzYEbsPQ8H3p124GEGeau-AIHKg17auCRzhtivxxu1JHpjUVHZXVHnV5yXVPRwZszjgrw186DlxvCOWRua4CjpJJbMAnY8Eyk-syrTEf3uOBrRKYmkRdA0lJ2VlxZHoMof57ntw4PpZdf5fT27kSHM1wQRhUfx_kcjKPKLtaD"/>
+</div>
+<h4 class="font-title-md text-on-surface mb-1">Grilled Satay</h4>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="text-body-sm">6 skewers</span>
+<span class="font-price-tag text-secondary">৳ 480</span>
+</div>
+</div>
+<!-- Starter 3 -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant hover:bg-surface-container-high transition-colors group relative">
+<div class="aspect-square rounded-lg overflow-hidden mb-4 relative">
+<img alt="Prawn Tempura" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7w9_PHPtEn9bYV6WlJfIBfGmnB1EtEfe4xYDBjhtmv3QrKwPPZYLQk2qGVgIJ8fIWd7mMh3p_GBgQMor6t44LAYkRz_aFPss2CTT5dSAQRhw5TBFdUXBYEX1L6UC2q7J7hefTbG_2cX7Gx3VH7ExzJzrc_NAZPNyDm-Cgacx5oNqcMS8LGwGTj4nvYQEuO02KKZewgTPZzR5G6JmI5UGOM50Ym5m3AxobdsbBM_wLYh8MqoNcp-PQXpIDKZno_dv-IoQbKVbrS40K"/>
+<div class="absolute top-2 right-2">
+<span class="material-symbols-outlined text-tertiary text-lg bg-surface/80 rounded-full p-1" title="Kid Friendly">child_care</span>
+</div>
+</div>
+<h4 class="font-title-md text-on-surface mb-1">Prawn Tempura</h4>
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="text-body-sm">5 pieces</span>
+<span class="font-price-tag text-secondary">৳ 650</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Soups Section -->
+<section id="soups">
+<div class="border-l-4 border-secondary pl-6 mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Soups</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Soup 1 -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant flex gap-5 hover:bg-surface-container-high transition-all">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="Tom Yum" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5vaN3uIuuXzPxt8ZNoKPUYqNlyF8Z5c0zgtAiQYcEVyQsk_IED5s1SqkP7XRuazeCXftF6lMCEET1iUeQIzLOlMW4qARHF5LuBKlIf7BIw-lLHjU_0UjZrXtF1i1CA0KB7roxFsOhKpeNbRgP3HWNAILCHsG9_6VeJqHfISczdCUn4_FjaHDIJqxcJyTMroueuLr1KIVXM4ujqLR7yHNt1YMyPmYAfMsqmZINErPgqpHa488sfcnvZK80CXYwABHxBeK0iUAaPxJd"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-on-surface">Spicy Tom Yum</h4>
+<span class="font-price-tag text-secondary">৳ 550</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Authentic Thai lemongrass soup with prawns and kaffir lime.</p>
+</div>
+</div>
+<!-- Soup 2 -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant flex gap-5 hover:bg-surface-container-high transition-all">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="Miso Soup" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALijzre9km2x5YMofpvNWoHCezrS2CgJNV_jYGY2ktg_5DOSO-qAJO1HZe0dZ_fhT4IoIiYnzWYaWTw7J_Eo3t7OInL4wyNioKvg36JvTPxB61_wWDza_YdmDjnrG2gYFbAEVYv8tmGnWVOdm9Jy6FwgtECIyc2uxq0vaTnfHNDSaRFtK9nUETdupvcqH0vLOd5AQ5s2Nx5eL6I2Cpcne2JPrpVmpvhhQvKyzr_9T21mDqEXgqNeynQ4vWV9M3M8NTf75r2fvh5QXk"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-title-md text-on-surface">Shiro Miso Soup</h4>
+<span class="font-price-tag text-secondary">৳ 380</span>
+</div>
+<p class="text-body-sm text-on-surface-variant line-clamp-2">Delicate white miso with silken tofu and seaweed.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Beverages -->
+<section id="beverages">
+<div class="flex items-center justify-between border-l-4 border-secondary pl-6 mb-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Signature Beverages</h2>
+<a class="text-secondary font-label-caps hover:underline" href="#">View All Drinks</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Drink 1 -->
+<div class="bg-surface-container-high rounded-2xl p-6 text-center border border-outline-variant hover:translate-y-[-4px] transition-transform">
+<div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-secondary/20 p-1">
+<img alt="Iced Fruit Tea" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmUHfLZYdryTfhv_UJn_aaQ9wfCI-962xva6m7T85kuTxGuLJXNL9gOFMuliwqcE3etNrNmli2mEbIKE8U-8tTkoYeQOXmafzawdVZmNXpmFlUTtnUCEpz6s43PCrKzV1FG-gLJbIMNNGMYiua2WpJd6NMLMDmCaTjQOYlo8fs2-EBhBwoV3RFEtUV89_DcitYw3Ib-MTI6AsmswHCJvMDfSBAMyWMLx3jfOrnQzEscISABhfpwitCEb_sZs5PUy8YzibykOtMm6gO"/>
+</div>
+<h4 class="font-title-md text-on-surface mb-3">Iced Fruit Tea</h4>
+<div class="inline-block bg-secondary/10 text-secondary px-3 py-1 rounded-full font-price-tag text-sm">৳ 240</div>
+</div>
+<!-- Drink 2 -->
+<div class="bg-surface-container-high rounded-2xl p-6 text-center border border-outline-variant hover:translate-y-[-4px] transition-transform">
+<div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-secondary/20 p-1">
+<img alt="Matcha Fusion" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC0ZF_Y1j07rskyJi3dztbo0cDhYUfh4B3DjQRg1w8hm9tEb8XBEwqPgbfS4N7gKJSzbxskJ_O9sLWS-x2hk32jz10D2Pg5hxneLJ-gbnDH2LaQvYoa9qGUh-sf0Mxus14DIXnUF7jUlPfVm82_SW45ZTCjSWvGGb1jHygH5WoKKBuU57Thj23hlA7jm4PQMGfAea_CGBx5P3E-xjdiJprk-zNgCWIZJHRds8gMrJO6hMw5eC0eoM9pPBxi5TFdZSPOOKPqFsqfkGR"/>
+</div>
+<h4 class="font-title-md text-on-surface mb-3">Matcha Fusion</h4>
+<div class="inline-block bg-secondary/10 text-secondary px-3 py-1 rounded-full font-price-tag text-sm">৳ 320</div>
+</div>
+<!-- Drink 3 -->
+<div class="bg-surface-container-high rounded-2xl p-6 text-center border border-outline-variant hover:translate-y-[-4px] transition-transform">
+<div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-secondary/20 p-1">
+<img alt="Mango Mojito" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Psl_V9h_QrOfcLJBz54LlSGVEygUb2u779AQbzi9LGoWkWpGM3BQ6PLgGbwg5g60EsttXXsXp4G8vCcH1bVK1Xibxx3wKKSx6IXoNu9ljrYXIY1aRAvCPYk99pxA6jItp-BLEO94yDe4Y3w7hZguMFrBpj_rHuJ2LKi0ygBRhh7PvD9efjyLv5WRYQyrMo6NuCTCt4VWIe1sEX9JeskRNlPr7CNL2pkJLk1TdwsO3COifu0Qo-l4EhICMT9E50_iKrJiz5oG3hFL"/>
+</div>
+<h4 class="font-title-md text-on-surface mb-3">Mango Mojito</h4>
+<div class="inline-block bg-secondary/10 text-secondary px-3 py-1 rounded-full font-price-tag text-sm">৳ 280</div>
+</div>
+<!-- Drink 4 -->
+<div class="bg-surface-container-high rounded-2xl p-6 text-center border border-outline-variant hover:translate-y-[-4px] transition-transform">
+<div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden border-2 border-secondary/20 p-1">
+<img alt="Artisan Latte" class="w-full h-full object-cover rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Y8pSMK4gqufZzBKfZ6fP0LyNpSRDRpKEbSk-tslg-l57mq3aSg5sShmRVkkXNZLtKXS4NLHcAsVhHpMshx87LG9ndNY1UIxIoqb2cLJDIXi7QSb43GS2fQXmA0R2ZpjKYFhxduXmIV2pdpFER5HR-E9v2O9-MnvmPiJN0EjANbnCcqg3zuqHKgmcJ7Bh_HLU4CtYsInpDDxRpUG7npHwsIOiZhRHLvlg3G-uZKCRwbarsykUGd1TI3rOSjDDuXVLDWFIk5ak6Dhs"/>
+</div>
+<h4 class="font-title-md text-on-surface mb-3">Artisan Latte</h4>
+<div class="inline-block bg-secondary/10 text-secondary px-3 py-1 rounded-full font-price-tag text-sm">৳ 260</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant mt-32">
+<div class="max-w-container-max mx-auto px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div>
+<div class="font-display-lg text-3xl font-bold mb-6">Chef's Table</div>
+<p class="text-on-surface-variant text-body-sm">Elevating the dining experience in the heart of Gulshan with a curated selection of global flavors.</p>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Links</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Location</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Opening Hours</a>
+</nav>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Categories</h4>
+<nav class="flex flex-col gap-3">
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Oriental</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Continental</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Fusion</a>
+<a class="text-on-surface-variant hover:text-secondary text-body-sm transition-colors" href="#">Desserts</a>
+</nav>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Visit Us</h4>
+<p class="text-on-surface-variant text-body-sm mb-4">Level 2, Unimart Building,<br/>Gulshan 2, Dhaka 1212</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:border-secondary hover:text-secondary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">alternate_email</span>
+</a>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-8 text-center text-on-surface-variant text-body-sm">
+            © 2024 Chef's Table Gulshan 2. All rights reserved.
+        </div>
+</footer>
+<!-- Floating Bag Button -->
+<button class="fixed bottom-8 right-8 bg-secondary text-on-secondary-fixed py-4 px-6 rounded-full shadow-[0_20px_50px_rgba(233,195,73,0.3)] hover:scale-105 active:scale-95 transition-all flex items-center gap-3 z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+<span class="font-label-caps tracking-widest border-l border-on-secondary-fixed/30 pl-3">View Bag (2)</span>
+</button>
+<script>
+        // Simple scroll highlighting for sidebar
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('aside nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-secondary');
+                const icon = link.querySelector('.material-symbols-outlined');
+                if (icon) icon.classList.remove('active-nav');
+                
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-secondary');
+                    if (icon) icon.classList.add('active-nav');
+                }
+            });
+        });
+
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks) {
+          const indicator = navLinks.querySelector('#nav-indicator');
+          const links = navLinks.querySelectorAll('a');
+          const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+          let activeLink = null;
+          links.forEach(link => {
+            if (link.getAttribute('href') === currentPage) activeLink = link;
+          });
+          function positionUnder(link) {
+            if (!link) return;
+            const lr = link.getBoundingClientRect(), cr = navLinks.getBoundingClientRect();
+            indicator.style.width = lr.width + 'px';
+            indicator.style.left = (lr.left - cr.left) + 'px';
+          }
+          if (activeLink) requestAnimationFrame(() => positionUnder(activeLink));
+          links.forEach(link => {
+            link.addEventListener('click', e => {
+              if (link === activeLink) return;
+              e.preventDefault();
+              positionUnder(link);
+              setTimeout(() => window.location.href = link.getAttribute('href'), 300);
+            });
+          });
+        }
+
+        function toggleMobileMenu() {
+          const menu = document.getElementById('mobile-menu');
+          menu.classList.toggle('hidden');
+        }
+    </script>
+</body></html>

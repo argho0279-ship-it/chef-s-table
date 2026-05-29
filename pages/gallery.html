@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Gallery | Chef's Table Gulshan 2</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Manrope:wght@400;600&amp;family=Work+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#121411",
+                    "on-tertiary-fixed-variant": "#224f3c",
+                    "tertiary": "#a2d1b9",
+                    "on-background": "#e3e3de",
+                    "primary-container": "#1a1a1a",
+                    "on-tertiary": "#073827",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-bright": "#383a36",
+                    "on-primary-fixed": "#1c1b1b",
+                    "inverse-primary": "#5f5e5e",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "on-tertiary-fixed": "#002115",
+                    "surface-tint": "#c8c6c5",
+                    "primary": "#c8c6c5",
+                    "tertiary-fixed": "#bdedd4",
+                    "surface-container-low": "#1a1c19",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#292a27",
+                    "on-primary-fixed-variant": "#474746",
+                    "surface-container-highest": "#333532",
+                    "secondary": "#e9c349",
+                    "on-tertiary-container": "#5f8c77",
+                    "on-surface": "#e3e3de",
+                    "outline-variant": "#444748",
+                    "inverse-surface": "#e3e3de",
+                    "surface-dim": "#121411",
+                    "surface-container": "#1e201d",
+                    "outline": "#8e9192",
+                    "on-surface-variant": "#c4c7c7",
+                    "on-secondary": "#3c2f00",
+                    "tertiary-fixed-dim": "#a2d1b9",
+                    "surface": "#121411",
+                    "primary-fixed": "#e5e2e1",
+                    "secondary-container": "#af8d11",
+                    "on-secondary-container": "#342800",
+                    "on-primary-container": "#848282",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "tertiary-container": "#001f13",
+                    "on-primary": "#313030",
+                    "inverse-on-surface": "#2f312e",
+                    "surface-variant": "#333532",
+                    "on-secondary-fixed-variant": "#574500",
+                    "surface-container-lowest": "#0d0f0c",
+                    "secondary-fixed": "#ffe088"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "40px",
+                    "unit": "8px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "label-caps": ["Work Sans"],
+                    "body-lg": ["Manrope"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-sm": ["Manrope"],
+                    "price-tag": ["Work Sans"],
+                    "title-md": ["Manrope"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "price-tag": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .stall-card-hover {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .stall-card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 8px 24px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg">
+<!-- TopNavBar -->
+<nav class="bg-background border-b border-surface-container-highest sticky top-0 z-50 shadow-md">
+<div class="flex justify-between items-center w-full px-margin-desktop py-unit max-w-container-max mx-auto h-20">
+<span class="font-display-lg text-4xl font-bold text-on-background">CT</span>
+<button id="hamburger-btn" class="md:hidden text-on-surface" onclick="toggleMobileMenu()">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-10">
+<nav class="relative flex items-center gap-10 nav-links">
+<a class="text-on-surface hover:text-secondary transition-colors" href="index.html">Home</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="menu.html">Menu</a>
+<a class="text-on-surface hover:text-secondary transition-colors" href="stalls.html">Stalls</a>
+<a class="text-secondary font-bold" href="gallery.html">Gallery</a>
+<div id="nav-indicator" class="absolute bottom-0 h-0.5 bg-secondary rounded-full transition-all duration-300 ease-out"></div>
+</nav>
+<div class="hidden lg:flex items-center bg-surface-container-high px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48 placeholder-outline ml-2" placeholder="Search cuisines..." type="text"/>
+</div>
+<button class="bg-secondary text-on-secondary font-title-md text-title-md px-6 py-2 rounded-full active:scale-95 transition-transform hover:brightness-110">Order Now</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+<div class="fixed inset-0 bg-black/50" onclick="toggleMobileMenu()"></div>
+<div class="fixed right-0 top-0 h-full w-72 bg-surface-container shadow-2xl p-8">
+<button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-on-surface">
+<span class="material-symbols-outlined">close</span>
+</button>
+<nav class="flex flex-col gap-6 mt-16">
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="index.html">Home</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="menu.html">Menu</a>
+<a class="font-title-md text-title-md text-on-surface hover:text-secondary transition-colors pb-1" href="stalls.html">Stalls</a>
+<a class="font-title-md text-title-md text-secondary font-bold border-b-2 border-secondary pb-1" href="gallery.html">Gallery</a>
+<button class="bg-secondary text-on-secondary-container px-6 py-3 rounded-lg font-title-md mt-6 w-full">Order Now</button>
+</nav>
+</div>
+</div>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Hero Header -->
+<header class="mb-16 text-center">
+<h1 class="font-display-lg text-display-lg mb-4">Capturing the Essence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Explore the vibrant stalls, curated dining spaces, and joyous moments that define the culinary landscape of Chef's Table Gulshan 2.</p>
+</header>
+<!-- Bento Gallery Section -->
+<section class="mb-24">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[280px]">
+<!-- Atmosphere Main Image -->
+<div class="md:col-span-8 md:row-span-2 relative overflow-hidden rounded-xl group cursor-pointer">
+<img alt="Atmospheric food court view" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWggO_20ZJ8XYFRmPDnfLpnCay5Ptpk5lpL-X3tYDv3HR4PPjml-SJEQCpXNXbaWqTMegotyGt8TTse-iyDmshRCt-lIUumJ0GMov3lU2RjaZhk3-MSVQpHnI7fXgrm4vpZhxMwLTJdWSxIoXtLYPegtm9eIdmskV09LCur6-R90cSKS9L7WuLenkJ2zDCSCgUAU7khvd_9rTzKePnBbjQAESktxNUn6A7-OQ68f_Bv2WQctwTPd1VLG9-cBZtRazwRkXOpjuo4PFF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 via-transparent to-transparent flex flex-col justify-end p-8">
+<span class="text-secondary font-label-caps uppercase mb-2">The Atmosphere</span>
+<h3 class="font-headline-lg text-headline-lg">Global Flavors, Local Heart</h3>
+</div>
+</div>
+<!-- Kids Play Zone Card -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container-high border border-outline-variant rounded-xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim bg-secondary-container/20 p-2 rounded-lg">mood</span>
+<span class="font-title-md text-title-md">Kids Play Zone</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">A safe, interactive environment where little ones can play while you enjoy your meal.</p>
+</div>
+<button class="flex items-center gap-2 text-secondary font-label-caps group hover:translate-x-1 transition-transform">
+                        VIEW SAFETY POLICY <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Featured Sushi Stall -->
+<div class="md:col-span-4 md:row-span-1 relative overflow-hidden rounded-xl group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="High-end sushi counter" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1jnNwd-YPo68QbBc3KU39rDHtMNMcoQvmsyEbddy-n9krEYEwGghNu20O9dgkLmT-QXCsXIXUb_ZuiQqk95dCI49y8g0d04Sf1L_WUrmdCBBilzK93L3nW1jk0SOCDGwFjvQd2K2nT1mqqYWueZLopv3RswwsbGGJaGAn8PFx2E_AZlqSmoB4C6VSqhFiz2nbFlSmdlSCbO3LG7rt78bw6yU_DM_8hEB12ovs_9-pbCjqOUdCLE7F-poaBCTrf-3lAiK14yPD-Ohy"/>
+<div class="absolute bottom-4 left-4">
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded font-label-caps uppercase">Misti &amp; Co</span>
+</div>
+</div>
+<!-- Seating / Dining View -->
+<div class="md:col-span-4 md:row-span-1 relative overflow-hidden rounded-xl group cursor-pointer">
+<img alt="Menu and seating detail" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWe4yuKMeow9AyCPIth5GGDfNKUq1N5jOIs3l84uTKYZttE2uL5wrU6ROrEXG08O8Ez0TkYkRfTG67ji0bE4zytrWsZSdSjbb_MvGIwaBRdSaqzoJDgg6ZjrikKQKFaXL8Haf4woCd0wgU_z5nYwHn8dPZShig_8S1bwrzmauqSegCwzvjks9hb1M-UhxNCz1GlkX7bDZCrTN9woaXvPnE8nH-zXVFD0GNxJCih0EFsD9rBVCIfJM4Yc4p9IoaJHj1VqE1DbRq-k5t"/>
+<div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+<div class="absolute bottom-4 left-4">
+<h4 class="font-title-md text-title-md text-white">Premium Seating</h4>
+</div>
+</div>
+<!-- Rating Stats Card -->
+<div class="md:col-span-4 md:row-span-1 bg-surface-container-high border border-outline-variant rounded-xl p-8 flex flex-col justify-center items-center text-center">
+<div class="mb-4 flex -space-x-3">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIR6zZrExsccTreSJqbFjvhTp1nUt0pRvTV93ai9DOOdO8-LcMFXiw1JcUCO5gAED3yeGsZGBKehmv8pMkDbFgYoDlmWK_ZPR_u288kCnQsTnm101oOc_gWsfPool_YRDhcIi3AZ6-bTOqLxhfFFNBjK2ypsN6YN1qlRGF0pRjwO6u9r3Lm0nytevOKOCfoZb55DYlW59vSXy0EEqGGuNQvSMOaaQpAxqmYI2AHIEfaDnQzUrs0Z95XHYfR44L8eYfqGgNiuBIe-6e"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVD2wGfbuHJ-mkJ2YEWabormrMq2RLYGsK00T7jWjfyyhzAna33zWyhMTbsvhgoCALqAUmkz9n95A0XUq-gAXodgkaWW0H6YD5frorKy-QapER_a3qkUHMxu0ffUcqnlqHdjBYvyxYkUxCO251RJl3-pWuTS0q7l-tXwFFRJr1eRkch7Lyizxdd2T5Xap6wR9PC7QYIl4WCU_e2ZpKAQEDHbF-z8h4LzWsOmvGQuaf2_Xm14ZZrgax_XbkkCtyubZta38GjeOzgZPW"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface-container-high object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm7txPbAeNoINWJ3LuvcoOMxvmYERzquYO591HxM68x43pdheCY5e0K7986DIhqYlsLbuz3TRcA974qz3fGY5MFxE54_u0oxd1yKs4hEDisrkzcJUeK_ahsL_JOyOpGCtYjf08vqSlrNQQQtDMqFNxxIDwmXSuBP-Uo0JOqv0dhIOblky6cQCt9m3mYLZK0UqDFmyAzk4kgYP5p0MCSDrDUgFp2WFVNigM6bstJfpoeW11J_P55JjA34-y2xWWEzr8Fd6WRlg4uOyx"/>
+</div>
+<div class="text-secondary-fixed-dim font-display-lg text-4xl mb-1">4.8/5</div>
+<p class="text-[10px] font-label-caps text-outline tracking-widest uppercase">Gulshan's Top Rated Space</p>
+<div class="flex gap-1 mt-4 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Wide Venue Shot -->
+<div class="md:col-span-4 md:row-span-1 relative overflow-hidden rounded-xl group cursor-pointer">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Luxury restaurant interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqN8D6Uby2H-0QodDumwlWPY6g5crmy2HBuob_BI1rvNyNIbBOzFcTlvYrWXYgpKFBGEQKqZFnE67scSZdNzv3hGJYfvzSijRHVuLmsa5pp_eL_Tl4jEsqW65m-l9uu8kvauMH7im3Jo9K827Lb1uH2lDgH6CLj48R7LOaDM1zF9PeHnZqnjL3GbSG9j409hniTFCICj5_eb72qq9gYG0xDj90Fn9jp-efm6YeixWbo7H2Fp1fhvfIv15RAl0RrFHleyv5CMtJvzpm"/>
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+</div>
+</div>
+</section>
+<!-- Signature Stalls Selection -->
+<section class="mb-24">
+<div class="flex items-center justify-between mb-8">
+<h2 class="font-headline-lg text-headline-lg">Signature Stalls</h2>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Stall Card 1 -->
+<div class="stall-card-hover bg-surface-container rounded-xl overflow-hidden group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Pizza" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSKbnN0hEzCi2BFHd1pZAn23gGR_j_1nVEbwkQP5PIK-ZhH7g2QnmeyARZ0em5afL8auKoWAeiE4KWyGvwA_rnO4UR-v7vHeNLlp5ppHeUNbmGHDdlcqRI8LGCm49gdFzx6pwGypavQx2JzO34-95Zgr9EnIeU6_a32rkrNulWgoRE4avrFxRIZflVLFEhMmLJK4a4t3lnAaP2XQuf6ot0MIxjNvzotlErcMuDNkfkoPJl4_suaHeJR_MVIgkjEp34KA_mCnl3YGJj"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface-dim/80 backdrop-blur-sm p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-center mb-3">
+<h5 class="font-title-md text-title-md">Pizzburg</h5>
+<span class="bg-on-tertiary-fixed-variant text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Italian</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>15-20 mins</span>
+</div>
+</div>
+</div>
+<!-- Stall Card 2 -->
+<div class="stall-card-hover bg-surface-container rounded-xl overflow-hidden group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Salad" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnTeGR_veDprCPZdVEAzmRyiOZfQ_NVVCuGFp9iQEoq2R3cG7_4ITIf9GlXIUQUuuTHukkTU3Fj9Jq8LO2vKujEPjYOjCvHch2i2PQ6QnqCcvHNp2vDeL3lW6PMFY8Mp-UngupTcfU9vC2x408L-1q-vX9_7L6NByRDetMcw35_mnxvTzwnh_cIJz4TL922JWFAu74NwbASgiuxVXerUnUtxplCUsXWrXgz48HUikwQZgY7gdvO8nTd55nlzKpz-TTxFYUUqeFAunx"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface-dim/80 backdrop-blur-sm p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-outline text-lg">favorite</span>
+</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-center mb-3">
+<h5 class="font-title-md text-title-md">Health Barn</h5>
+<span class="bg-on-tertiary-fixed-variant text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Healthy</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>10-15 mins</span>
+</div>
+</div>
+</div>
+<!-- Stall Card 3 -->
+<div class="stall-card-hover bg-surface-container rounded-xl overflow-hidden group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Thai Food" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB70dUB6It-bdd2bDmywEZhf6lpGuvucI1LMj2UlVzHAacw4a0crqPjYBTxPJIlqtNomOUHreA_KZKinkf62JogN_7HjJArN83pYuQzPpLMAgRiza8t1RJfdv2YdkEGk3MV7wn7wzznl-tY3H3n4IqT_q8jE8h5kvM2xyIqKDSjbTC2RfUaSDmsWZeaINUX58Y0j4O1ds5_4AG_SROAoqR6T6C_Y47g3yn-SF5Hl3DUdYAUqof6MtXii7ep4gg-hBDWy63xzhL-73Tr"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface-dim/80 backdrop-blur-sm p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-outline text-lg">favorite</span>
+</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-center mb-3">
+<h5 class="font-title-md text-title-md">Wok on Fire</h5>
+<span class="bg-on-tertiary-fixed-variant text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Thai</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>15-25 mins</span>
+</div>
+</div>
+</div>
+<!-- Stall Card 4 -->
+<div class="stall-card-hover bg-surface-container rounded-xl overflow-hidden group">
+<div class="relative h-48 overflow-hidden">
+<img alt="Bakery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDItlwgaihZu3ulCN_4It1MIWg9tFGHvDNqNV3nitgD5N3cL30tYgSi9pfRmw-b-FDxXxwX_Nm5VpHALg0yevN3lEGPcnKJF1U_wvLB6DieinK06KpPQEzSj6zlEut2A1cSE1JbPD1S6JkgOopRghbSNLrC-tqp-vBukNnBZn-a6PEX67tO0VkKZz6tVugR9K3S8KVctoI04L6mydfLCMyo0nq77QwyYXT5CiN3ohlKzsku5Qb2P34h07uGkiJDja4ASOf8YRltwmVu"/>
+<div class="absolute top-3 right-3">
+<span class="bg-surface-dim/80 backdrop-blur-sm p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-outline text-lg">favorite</span>
+</span>
+</div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-center mb-3">
+<h5 class="font-title-md text-title-md">Sugar Rush</h5>
+<span class="bg-on-tertiary-fixed-variant text-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Bakery</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span>5-10 mins</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="bg-surface-container-high rounded-2xl p-12 text-center border border-outline-variant relative overflow-hidden">
+<div class="absolute -top-32 -left-32 w-80 h-80 bg-secondary/10 rounded-full blur-[100px]"></div>
+<div class="absolute -bottom-32 -right-32 w-80 h-80 bg-tertiary/10 rounded-full blur-[100px]"></div>
+<h2 class="font-display-lg text-display-lg mb-6 relative z-10">Experience Culinary Excellence</h2>
+<p class="text-body-lg text-on-surface-variant mb-8 max-w-xl mx-auto relative z-10">Join us at Gulshan 2 for a dining journey that spans continents. From family weekend brunches to quick office lunches, we have it all.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center relative z-10">
+<button class="bg-secondary text-on-secondary font-bold px-10 py-4 rounded-xl hover:brightness-110 transition-all shadow-lg active:scale-95">Browse Full Menu</button>
+<button class="border-2 border-secondary/40 text-secondary font-bold px-10 py-4 rounded-xl hover:bg-secondary/10 transition-all active:scale-95">Get Directions</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-16 max-w-container-max mx-auto">
+<div class="col-span-1">
+<span class="font-headline-lg text-headline-lg text-on-surface mb-6 block">Chef's Table</span>
+<p class="font-body-sm text-on-surface-variant mb-6">Redefining the food court experience with premium curation and social vibrance.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:text-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">public</span>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">About Us</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Contact</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Location</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Opening Hours</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Popular Stalls</h4>
+<ul class="space-y-4">
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Pizzburg</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Wok on Fire</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">The Great Kabab Factory</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-secondary transition-colors" href="#">Misti &amp; Co</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-title-md text-secondary mb-6">Newsletter</h4>
+<p class="text-body-sm text-on-surface-variant mb-4">Get updates on new stalls and special events.</p>
+<div class="relative group">
+<input class="w-full bg-surface-container border border-outline-variant rounded-lg py-3 px-4 text-body-sm focus:border-secondary focus:ring-0 transition-all" placeholder="Your email" type="email"/>
+<button class="absolute right-1 top-1 bg-secondary text-on-secondary w-10 h-10 flex items-center justify-center rounded-md hover:brightness-110">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop py-8 border-t border-surface-container-highest flex flex-col md:flex-row justify-between items-center text-body-sm text-outline gap-4">
+<span>© 2024 Chef's Table Gulshan 2. All rights reserved.</span>
+<div class="flex gap-8">
+<a class="hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-secondary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal effect for stall cards
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stall-card-hover').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+            observer.observe(el);
+        });
+
+        const navLinks = document.querySelector('.nav-links');
+        if (navLinks) {
+          const indicator = navLinks.querySelector('#nav-indicator');
+          const links = navLinks.querySelectorAll('a');
+          const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+          let activeLink = null;
+          links.forEach(link => {
+            if (link.getAttribute('href') === currentPage) activeLink = link;
+          });
+          function positionUnder(link) {
+            if (!link) return;
+            const lr = link.getBoundingClientRect(), cr = navLinks.getBoundingClientRect();
+            indicator.style.width = lr.width + 'px';
+            indicator.style.left = (lr.left - cr.left) + 'px';
+          }
+          if (activeLink) requestAnimationFrame(() => positionUnder(activeLink));
+          links.forEach(link => {
+            link.addEventListener('click', e => {
+              if (link === activeLink) return;
+              e.preventDefault();
+              positionUnder(link);
+              setTimeout(() => window.location.href = link.getAttribute('href'), 300);
+            });
+          });
+        }
+
+        function toggleMobileMenu() {
+          const menu = document.getElementById('mobile-menu');
+          menu.classList.toggle('hidden');
+        }
+    </script>
+</body></html>
